@@ -10,6 +10,8 @@ Next.js (App Router) + TypeScript, Tailwind + shadcn/ui, Supabase (Postgres + Au
 - Migraciones de Supabase como código (`supabase migration new`), nunca desde el dashboard.
 - Componentes de shadcn se agregan con `npx shadcn@latest add <componente>`, no se escriben a mano si ya existen.
 - Testing: Vitest, tests junto al archivo que testean (`archivo.ts` → `archivo.test.ts` al lado).
+- Commits con `Marraqueta Lab <marraquetalab@gmail.com>`, nunca con la cuenta personal de Gino o Tomás. Se configura una vez por clon: `git config user.name "Marraqueta Lab"` y `git config user.email marraquetalab@gmail.com`.
+- **Merge de PR solo con "Rebase and merge"**, nunca "Squash" ni "Create a merge commit". Esos dos crean en `main` un commit nuevo a nombre de quien aprieta el botón, y Vercel despliega con ese autor: puede sumar a esa persona como integrante del equipo y cobrar un asiento más. Rebase conserva el autor que ya trae cada commit, así que antes de fusionar hay que revisar que todos sean de Marraqueta Lab. Por API: `gh api -X PUT repos/marraqueta-lab/<repo>/pulls/<N>/merge -f merge_method=rebase`. Después, comprobar con `git log --format='%an <%ae>' -1 origin/main`.
 
 ## Base común (`core/`)
 `core/` trae auth, sesión, multi-empresa y los clientes de Supabase — lo
